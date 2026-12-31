@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassGrab</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="../icons/icon32.png" alt="" class="brand-icon" />
+      <div>
+        <div class="brand-title">GlassGrab</div>
+        <div id="helperBadge" class="helper-badge">Browser + FDM Mode</div>
+      </div>
+    </div>
+    <label class="switch" title="Enable or disable floating video tab">
+      <input type="checkbox" id="masterToggle" checked />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" class="tab-btn active" data-tab="videos">
+      Videos <span id="videoCount" class="tab-count">0</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="settings">Settings</button>
+  </nav>
+
+  <!-- VIDEOS TAB -->
+  <section id="panel-videos" class="panel active">
+    <div class="site-bar">
+      <span id="siteHost" class="site-host">—</span>
+      <div class="site-actions">
+        <button type="button" id="toggleSiteBtn" class="chip-btn">Hide on site</button>
+        <button type="button" id="clearListBtn" class="chip-btn" title="Clear detected list">Clear</button>
+      </div>
+    </div>
+
+    <div id="quickActions" class="quick-actions">
+      <button type="button" id="fetchHelperBtn" class="action-btn primary" style="display:none">
+        Load Qualities (4K / 1080p / MP3)
+      </button>
+      <button type="button" id="sendPageFdmBtn" class="action-btn">
+        Port &amp; Open in FDM
+      </button>
+    </div>
+
+    <div id="videoList" class="video-list"></div>
+
+    <div id="emptyState" class="empty-state" style="display:none">
+      <div class="empty-title">No downloadable streams detected yet</div>
+      <div class="empty-sub">
+        Start playing the video on this page so the network sniffer can capture its stream,
+        or click <b>Send Page to FDM</b> above.
+      </div>
+    </div>
+
+    <div id="statusToast" class="toast" style="display:none"></div>
+  </section>
+
+  <!-- SETTINGS TAB -->
+  <section id="panel-settings" class="panel">
+    <div class="setting-group">
+      <label class="field">
+        <span>Floating Tab Style</span>
+        <select id="optTheme">
+          <option value="liquid-glass-dark">Dark Liquid Glass (Recommended)</option>
+          <option value="modern-dark">Modern Dark</option>
+          <option value="classic-idm">Classic IDM (Silver-Blue)</option>
+        </select>
+      </label>
+
+      <label class="check-field">
+        <input type="checkbox" id="optCollapseToIcon" />
+        <span>Collapse to compact icon until opened</span>
+      </label>
+
+      <label class="field">
+        <span>Tab Visibility</span>
+        <select id="optShowMode">
+          <option value="always">Always show on video players</option>
+          <option value="hover">Show only on video hover</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Download Routing</span>
+        <select id="optDownloadMode">
+          <option value="auto-fdm">Auto — FDM Extension / Brave (Recommended)</option>
+          <option value="helper-fdm">Direct to FDM via Companion Helper</option>
+          <option value="helper-ytdlp">yt-dlp + FFmpeg via Companion Helper</option>
+        </select>
+      </label>
+
+      <label class="check-field">
+        <input type="checkbox" id="optOpenOnHover" />
+        <span>Expand &amp; open on hover (off = click to open)</span>
+      </label>
+
+      <label class="check-field">
+        <input type="checkbox" id="optPreferHelperHls" />
+        <span>Use Companion Helper (yt-dlp/ffmpeg) for HLS streams when available</span>
+      </label>
+
+      <label class="check-field">
+        <input type="checkbox" id="optSaveAs" />
+        <span>Prompt "Save As" dialog for browser downloads</span>
+      </label>
+
+      <label class="field inline">
+        <span>Min size filter (KB)</span>
+        <input type="number" id="optMinSizeKB" min="0" max="50000" step="10" />
+      </label>
+    </div>
+
+    <div class="helper-card">
+      <div class="helper-card-head">
+        <span>Windows Companion Helper (Optional)</span>
+        <div style="display:flex;gap:4px">
+          <button type="button" id="updateYtdlpBtn" class="chip-btn" style="display:none">Update yt-dlp</button>
+          <button type="button" id="recheckHelperBtn" class="chip-btn">Re-check</button>
+        </div>
+      </div>
+      <div id="helperDetails" class="helper-details">Checking…</div>
+      <div class="ext-id-row">
+        <span>Extension ID:</span>
+        <code id="extIdCode"></code>
+        <button type="button" id="copyExtIdBtn" class="chip-btn">Copy</button>
+      </div>
+    </div>
+
+    <div id="disabledSitesBox" class="disabled-sites" style="display:none">
+      <div class="sub-label">Hidden sites</div>
+      <div id="disabledSitesList" class="chip-list"></div>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Local machine Native Messaging manifests (contain your local Extension ID & path)
+native-host/com.glassgrab.helper.json
+native-host/com.fdmvideotab.helper.json
+native-host/last-download.log
+native-host/bin/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
